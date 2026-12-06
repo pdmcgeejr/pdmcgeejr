@@ -1,4 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="330" viewBox="0 0 800 330" xml:space="preserve" role="img" aria-label="PDMCGEEJR — Code / Projects / Links — pdmcgeejr.github.io">
   <!-- Copyright (c) 2026 PDMCGEEJR. All rights reserved. Not for reuse without written permission. See LICENSE. -->
   <title>PDMCGEEJR — pdmcgeejr.github.io</title>
   <defs>

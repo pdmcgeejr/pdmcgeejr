@@ -10,6 +10,7 @@ on:
     paths:
       - pdmcgeejr-card.svg
       - .github/workflows/update-card.yml
+      - README.md
 
 permissions:
   contents: write
@@ -33,6 +34,9 @@ jobs:
         run: |
           sed -i -E 's|<tspan id="repo-count">[0-9]+</tspan>|<tspan id="repo-count">${{ steps.count.outputs.n }}</tspan>|' pdmcgeejr-card.svg
           grep -o '<tspan id="repo-count">[0-9]*</tspan>' pdmcgeejr-card.svg
+          # change the image address so GitHub stops showing the old cached card
+          sed -i -E 's|pdmcgeejr-card\.svg(\?v=[0-9]+)?"|pdmcgeejr-card.svg?v=${{ steps.count.outputs.n }}"|' README.md
+          grep -o 'pdmcgeejr-card.svg[^"]*' README.md
 
       - name: Commit if changed
         run: |

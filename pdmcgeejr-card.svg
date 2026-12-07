@@ -21,7 +21,6 @@
     .acc { fill: #58a6ff; }
     .yel { fill: #e3b341; }
     .line { opacity: 0; animation: show .01s linear forwards; }
-    .type { animation: type .7s steps(22, end) forwards; }
     .l1 { animation-delay: .2s; } .l2 { animation-delay: .9s; } .l3 { animation-delay: 1.5s; }
     .l4 { animation-delay: 2.2s; } .l5 { animation-delay: 2.5s; } .l6 { animation-delay: 2.8s; }
     .l7 { animation-delay: 3.4s; } .l8 { animation-delay: 4.0s; }
@@ -29,6 +28,18 @@
     #pct0 { animation: hide .01s linear 2.6s forwards; }
     #pct1 { opacity: 0; animation: show .01s linear 2.6s forwards; }
     .cursor { animation: blink 1s steps(1) infinite; }
+    /* glitch link: 8s loop, swaps at 45% and 95% */
+    .ga { animation: ga 8s steps(1) 3.4s infinite; }
+    .gb { opacity: 0; animation: gb 8s steps(1) 3.4s infinite; }
+    .gl { opacity: 0; }
+    .gl-r { animation: glr 8s linear 3.4s infinite; }
+    .gl-c { animation: glc 8s linear 3.4s infinite; }
+    .gm { animation: gm 8s linear 3.4s infinite; }
+    @keyframes ga { 0%{opacity:1} 45%{opacity:0} 46%{opacity:1} 47%{opacity:0} 49%{opacity:1} 50%{opacity:0} 95%{opacity:1} 96%{opacity:0} 97%{opacity:1} 98%{opacity:0} 100%{opacity:1} }
+    @keyframes gb { 0%{opacity:0} 45%{opacity:1} 46%{opacity:0} 47%{opacity:1} 49%{opacity:0} 50%{opacity:1} 95%{opacity:0} 96%{opacity:1} 97%{opacity:0} 98%{opacity:1} 100%{opacity:0} }
+    @keyframes glr { 0%,43.9%,51.1%,93.9%,100%{opacity:0;transform:none} 44%{opacity:.9;transform:translate(-3px,1px)} 46%{transform:translate(4px,-1px)} 48%{transform:translate(-2px,0)} 50%{opacity:.9;transform:translate(3px,1px)} 94%{opacity:.9;transform:translate(3px,-1px)} 96%{transform:translate(-4px,1px)} 98%{transform:translate(2px,0)} 99.9%{opacity:.9;transform:translate(-3px,0)} }
+    @keyframes glc { 0%,43.9%,51.1%,93.9%,100%{opacity:0;transform:none} 44%{opacity:.9;transform:translate(3px,-1px)} 46%{transform:translate(-4px,1px)} 48%{transform:translate(2px,0)} 50%{opacity:.9;transform:translate(-3px,-1px)} 94%{opacity:.9;transform:translate(-3px,1px)} 96%{transform:translate(4px,-1px)} 98%{transform:translate(-2px,0)} 99.9%{opacity:.9;transform:translate(3px,0)} }
+    @keyframes gm { 0%,43.9%,51.1%,93.9%,100%{transform:none} 45%{transform:translate(2px,0) skewX(-12deg)} 47%{transform:translate(-2px,0) skewX(10deg)} 49%{transform:translate(1px,0)} 95%{transform:translate(-2px,0) skewX(12deg)} 97%{transform:translate(2px,0) skewX(-10deg)} 99%{transform:translate(-1px,0)} }
     @keyframes show { to { opacity: 1; } }
     @keyframes hide { to { opacity: 0; } }
     @keyframes grow { to { transform: scaleX(1); } }
@@ -63,10 +74,15 @@
     </g>
 
     <g class="line l4"><text x="28" y="190"><tspan class="ps">$</tspan><tspan class="cmd"> ls projects</tspan></text></g>
-    <g class="line l5"><text x="48" y="216"><tspan class="yel">▸</tspan> 60 public repositories</text><text x="300" y="216" class="dim">github.com/pdmcgeejr</text></g>
+    <g class="line l5"><text x="48" y="216"><tspan class="yel">▸</tspan> <tspan id="repo-count">60</tspan> public repositories</text><text x="300" y="216" class="dim">github.com/pdmcgeejr</text></g>
     <g class="line l6"><text x="48" y="240"><tspan class="yel">▸</tspan> PDMCGEEJR Business</text><text x="300" y="240" class="dim">github.com/PDMCGEEJR-LLC</text></g>
 
-    <g class="line l7"><text x="28" y="278"><tspan class="ps">$</tspan><tspan class="cmd"> open links</tspan><tspan class="acc">  pdmcgeejr.github.io</tspan></text></g>
+    <g class="line l7"><text x="28" y="278"><tspan class="ps">$</tspan><tspan class="cmd"> open links</tspan></text>
+      <!-- glitch: pdmcgeejr.github.io <-> pdmcgeejr.dev -->
+      <g class="gl gl-r"><text x="142" y="278" class="ga" style="fill:#ff3b6b">pdmcgeejr.github.io</text><text x="142" y="278" class="gb" style="fill:#ff3b6b">pdmcgeejr.dev</text></g>
+      <g class="gl gl-c"><text x="142" y="278" class="ga" style="fill:#00e5ff">pdmcgeejr.github.io</text><text x="142" y="278" class="gb" style="fill:#00e5ff">pdmcgeejr.dev</text></g>
+      <g class="gm"><text x="142" y="278" class="acc ga">pdmcgeejr.github.io</text><text x="142" y="278" class="acc gb">pdmcgeejr.dev</text></g>
+    </g>
 
     <g class="line l8"><text x="28" y="310"><tspan class="ps">$</tspan></text>
       <rect class="cursor" x="44" y="297" width="9" height="17" fill="#39d353"/></g>

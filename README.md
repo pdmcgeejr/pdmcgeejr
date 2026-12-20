@@ -6,7 +6,7 @@
 <div align="center">
 
 <a href="https://pdmcgeejr.github.io">
-  <img src="./pdmcgeejr-card.svg?v=61" alt="pdmcgeejr.github.io — zsh: PDMCGEEJR · Code / Projects / Links" width="800">
+  <img src="./pdmcgeejr-card.svg?v=62" alt="pdmcgeejr.github.io — zsh: PDMCGEEJR · Code / Projects / Links" width="800">
 </a>
 
 <p>
